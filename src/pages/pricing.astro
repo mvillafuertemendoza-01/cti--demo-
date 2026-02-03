@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const plans = [
+  {
+    name: 'Starter',
+    price: 0,
+    period: 'forever',
+    description: 'Perfect for individuals and small projects',
+    features: [
+      'Up to 3 team members',
+      '5 GB storage',
+      'Basic analytics',
+      'Email support',
+      'Community access'
+    ],
+    cta: 'Get Started Free',
+    highlighted: false
+  },
+  {
+    name: 'Pro',
+    price: 29,
+    period: 'per user/month',
+    description: 'For growing teams that need more power',
+    features: [
+      'Unlimited team members',
+      '100 GB storage',
+      'Advanced analytics',
+      'Priority email support',
+      'API access',
+      'Custom integrations',
+      'Workflow automation'
+    ],
+    cta: 'Start Free Trial',
+    highlighted: true
+  },
+  {
+    name: 'Enterprise',
+    price: 'Custom',
+    period: 'contact us',
+    description: 'For large organizations with specific needs',
+    features: [
+      'Everything in Pro',
+      'Unlimited storage',
+      'Dedicated support',
+      'SLA guarantee',
+      'Custom contracts',
+      'On-premise option',
+      'Security review',
+      'Training sessions'
+    ],
+    cta: 'Contact Sales',
+    highlighted: false
+  }
+];
+
+const faqs = [
+  {
+    question: 'Can I change plans later?',
+    answer: 'Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately and billing is prorated.'
+  },
+  {
+    question: 'What payment methods do you accept?',
+    answer: 'We accept all major credit cards, PayPal, and bank transfers for annual plans. Enterprise customers can pay via invoice.'
+  },
+  {
+    question: 'Is there a free trial?',
+    answer: 'Yes! Pro plans come with a 14-day free trial. No credit card required to start.'
+  },
+  {
+    question: 'What happens to my data if I cancel?',
+    answer: 'Your data remains accessible for 30 days after cancellation. You can export everything during this period.'
+  }
+];
+---
+
+<Layout
+  title="Pricing"
+  description="Simple, transparent pricing for teams of all sizes. Start free and scale as you grow."
+>
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-primary-50 to-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
+        Simple, transparent pricing
+      </h1>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Start free and scale as you grow. No hidden fees, no surprises.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8">
+        {plans.map((plan) => (
+          <div class={`rounded-2xl p-8 ${plan.highlighted ? 'bg-primary-600 text-white ring-4 ring-primary-600 ring-offset-4' : 'bg-white border-2 border-gray-200'}`}>
+            <h3 class={`text-2xl font-bold mb-2 ${plan.highlighted ? 'text-white' : 'text-gray-900'}`}>
+              {plan.name}
+            </h3>
+            <p class={`mb-4 ${plan.highlighted ? 'text-primary-100' : 'text-gray-600'}`}>
+              {plan.description}
+            </p>
+            <div class="mb-6">
+              <span class={`text-4xl font-bold ${plan.highlighted ? 'text-white' : 'text-gray-900'}`}>
+                {typeof plan.price === 'number' ? `$${plan.price}` : plan.price}
+              </span>
+              <span class={plan.highlighted ? 'text-primary-100' : 'text-gray-500'}>
+                {' '}{plan.period}
+              </span>
+            </div>
+            <ul class="space-y-3 mb-8">
+              {plan.features.map((feature) => (
+                <li class="flex items-start">
+                  <svg class={`w-5 h-5 mr-2 flex-shrink-0 ${plan.highlighted ? 'text-primary-200' : 'text-green-500'}`} fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  <span class={plan.highlighted ? 'text-white' : 'text-gray-700'}>{feature}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              href="/contact"
+              class={`block w-full text-center py-3 px-4 rounded-lg font-medium transition-colors ${
+                plan.highlighted
+                  ? 'bg-white text-primary-600 hover:bg-primary-50'
+                  : 'bg-primary-600 text-white hover:bg-primary-700'
+              }`}
+            >
+              {plan.cta}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">
+        Frequently asked questions
+      </h2>
+      <div class="space-y-6">
+        {faqs.map((faq) => (
+          <div class="bg-white rounded-lg p-6 shadow-sm">
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">{faq.question}</h3>
+            <p class="text-gray-600">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">Still have questions?</h2>
+      <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+        Our team is here to help. Reach out and we'll get back to you within 24 hours.
+      </p>
+      <a href="/contact" class="btn-primary">
+        Contact Sales
+      </a>
+    </div>
+  </section>
+</Layout>

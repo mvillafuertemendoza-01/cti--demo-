@@ -1,0 +1,172 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const recentPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<Layout
+  title="Home"
+  description="Acme Inc - Building the future of productivity. Simple, powerful tools designed for modern teams."
+>
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-primary-50 to-white py-20 lg:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
+          Build better products
+          <span class="text-primary-600">faster</span>
+        </h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+          Streamline your workflow with our powerful suite of tools.
+          Designed for teams who want to ship quality products without the complexity.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/contact" class="btn-primary">
+            Get Started Free
+          </a>
+          <a href="/features" class="btn-secondary">
+            Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Preview -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Why teams choose Acme</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Everything you need to build, deploy, and scale your applications.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 rounded-lg border border-gray-200 hover:border-primary-200 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Lightning Fast</h3>
+          <p class="text-gray-600">
+            Built for speed. Our infrastructure ensures your applications load instantly.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-lg border border-gray-200 hover:border-primary-200 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Enterprise Security</h3>
+          <p class="text-gray-600">
+            Bank-level encryption and compliance certifications keep your data safe.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-lg border border-gray-200 hover:border-primary-200 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Team Collaboration</h3>
+          <p class="text-gray-600">
+            Built-in tools for seamless team coordination and real-time collaboration.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="/features" class="text-primary-600 hover:text-primary-700 font-medium">
+          See all features &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <div class="text-4xl font-bold text-primary-600 mb-2">10K+</div>
+          <div class="text-gray-600">Active Users</div>
+        </div>
+        <div>
+          <div class="text-4xl font-bold text-primary-600 mb-2">99.9%</div>
+          <div class="text-gray-600">Uptime</div>
+        </div>
+        <div>
+          <div class="text-4xl font-bold text-primary-600 mb-2">50M+</div>
+          <div class="text-gray-600">API Requests/Day</div>
+        </div>
+        <div>
+          <div class="text-4xl font-bold text-primary-600 mb-2">24/7</div>
+          <div class="text-gray-600">Support</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Blog Posts -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900">Latest from our blog</h2>
+        <a href="/blog" class="text-primary-600 hover:text-primary-700 font-medium">
+          View all posts &rarr;
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        {recentPosts.map((post) => (
+          <article class="group">
+            <a href={`/blog/${post.slug}`} class="block">
+              {post.data.image && (
+                <img
+                  src={post.data.image}
+                  alt={post.data.title}
+                  class="w-full h-48 object-cover rounded-lg mb-4 group-hover:opacity-90 transition-opacity"
+                />
+              )}
+              <h3 class="text-xl font-semibold text-gray-900 group-hover:text-primary-600 transition-colors mb-2">
+                {post.data.title}
+              </h3>
+              <p class="text-gray-600 line-clamp-2">{post.data.description}</p>
+              <time class="text-sm text-gray-500 mt-2 block">
+                {new Date(post.data.pubDate).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                })}
+              </time>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-primary-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold text-white mb-4">Ready to get started?</h2>
+      <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+        Join thousands of teams already using Acme to build better products.
+      </p>
+      <a
+        href="/contact"
+        class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-primary-600 bg-white hover:bg-primary-50 transition-colors"
+      >
+        Start Free Trial
+      </a>
+    </div>
+  </section>
+</Layout>
