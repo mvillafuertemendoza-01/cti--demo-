@@ -154,6 +154,167 @@ const recentPosts = (await getCollection('blog'))
     </div>
   </section>
 
+  <!-- FAQ Chatbox Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <p class="text-lg text-gray-600">Click a question to get an instant answer</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <!-- Chat Header -->
+        <div class="bg-primary-600 px-6 py-4 flex items-center gap-3">
+          <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-white font-semibold">Acme Support</h3>
+            <p class="text-primary-100 text-sm">Always here to help</p>
+          </div>
+          <div class="ml-auto flex items-center gap-1">
+            <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+            <span class="text-primary-100 text-sm">Online</span>
+          </div>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div id="faq-chat-messages" class="h-80 overflow-y-auto p-6 space-y-4 bg-gray-50">
+          <!-- Welcome message -->
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+            </div>
+            <div class="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm max-w-md">
+              <p class="text-gray-700">Hi there! I'm here to answer your questions about Acme. Click any question below to get started.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Questions -->
+        <div class="border-t border-gray-200 p-4 bg-white">
+          <p class="text-sm text-gray-500 mb-3">Select a question:</p>
+          <div class="flex flex-wrap gap-2" id="faq-questions">
+            <button
+              class="faq-btn px-4 py-2 bg-primary-50 text-primary-700 rounded-full text-sm font-medium hover:bg-primary-100 transition-colors"
+              data-question="What is Acme?"
+              data-answer="Acme is an all-in-one productivity platform designed for modern teams. We help you build, collaborate, and ship products faster with our suite of integrated tools including project management, real-time collaboration, analytics, and workflow automation."
+            >
+              What is Acme?
+            </button>
+            <button
+              class="faq-btn px-4 py-2 bg-primary-50 text-primary-700 rounded-full text-sm font-medium hover:bg-primary-100 transition-colors"
+              data-question="Is there a free trial?"
+              data-answer="Yes! We offer a 14-day free trial on all Pro plans with no credit card required. You can also use our Starter plan completely free forever, which includes up to 3 team members and 5GB of storage."
+            >
+              Is there a free trial?
+            </button>
+            <button
+              class="faq-btn px-4 py-2 bg-primary-50 text-primary-700 rounded-full text-sm font-medium hover:bg-primary-100 transition-colors"
+              data-question="How secure is my data?"
+              data-answer="Security is our top priority. We're SOC 2 Type II certified, use bank-level AES-256 encryption for data at rest and TLS 1.3 for data in transit. We also offer role-based access controls, audit logs, and optional SSO/SAML integration for Enterprise customers."
+            >
+              How secure is my data?
+            </button>
+            <button
+              class="faq-btn px-4 py-2 bg-primary-50 text-primary-700 rounded-full text-sm font-medium hover:bg-primary-100 transition-colors"
+              data-question="Can I integrate with other tools?"
+              data-answer="Absolutely! Acme integrates with 100+ popular tools including Slack, GitHub, Jira, Google Workspace, Microsoft 365, Figma, and many more. We also offer a full REST API and webhooks for custom integrations."
+            >
+              Can I integrate with other tools?
+            </button>
+            <button
+              class="faq-btn px-4 py-2 bg-primary-50 text-primary-700 rounded-full text-sm font-medium hover:bg-primary-100 transition-colors"
+              data-question="What support do you offer?"
+              data-answer="All plans include email support with responses within 24 hours. Pro plans get priority support, and Enterprise customers receive dedicated account management, 24/7 phone support, and custom SLAs. We also have extensive documentation and a community forum."
+            >
+              What support do you offer?
+            </button>
+            <button
+              class="faq-btn px-4 py-2 bg-primary-50 text-primary-700 rounded-full text-sm font-medium hover:bg-primary-100 transition-colors"
+              data-question="Can I cancel anytime?"
+              data-answer="Yes, you can cancel your subscription at any time with no cancellation fees. Your account will remain active until the end of your current billing period, and you can export all your data within 30 days after cancellation."
+            >
+              Can I cancel anytime?
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-8">
+        <p class="text-gray-600 mb-4">Still have questions?</p>
+        <a href="/contact" class="text-primary-600 hover:text-primary-700 font-medium">
+          Contact our team &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const chatMessages = document.getElementById('faq-chat-messages');
+    const faqButtons = document.querySelectorAll('.faq-btn');
+
+    faqButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const question = btn.dataset.question;
+        const answer = btn.dataset.answer;
+
+        // Add user question
+        const userMsg = document.createElement('div');
+        userMsg.className = 'flex gap-3 justify-end';
+        userMsg.innerHTML = `
+          <div class="bg-primary-600 text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-sm max-w-md">
+            <p>${question}</p>
+          </div>
+        `;
+        chatMessages.appendChild(userMsg);
+
+        // Add typing indicator
+        const typing = document.createElement('div');
+        typing.className = 'flex gap-3 typing-indicator';
+        typing.innerHTML = `
+          <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <div class="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm">
+            <div class="flex gap-1">
+              <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+              <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+              <span class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+            </div>
+          </div>
+        `;
+        chatMessages.appendChild(typing);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Add bot response after delay
+        setTimeout(() => {
+          typing.remove();
+          const botMsg = document.createElement('div');
+          botMsg.className = 'flex gap-3';
+          botMsg.innerHTML = `
+            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+            </div>
+            <div class="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm max-w-md">
+              <p class="text-gray-700">${answer}</p>
+            </div>
+          `;
+          chatMessages.appendChild(botMsg);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 800);
+      });
+    });
+  </script>
+
   <!-- CTA Section -->
   <section class="py-20 bg-primary-600">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
